@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="يوسف">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14554a"/>
+      <stop offset="0.45" stop-color="#0e2f30"/>
+      <stop offset="1" stop-color="#090f12"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0.2" cy="0.1" r="0.85">
+      <stop offset="0" stop-color="#5ecfb0" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#5ecfb0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0.9" cy="1" r="0.75">
+      <stop offset="0" stop-color="#f0b264" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#f0b264" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#g1)"/>
+  <rect width="512" height="512" fill="url(#g2)"/>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <circle cx="256" cy="230.0" r="200" fill="none" stroke="#5ecfb0" stroke-opacity="0.10" stroke-width="1.5"/>
+    <text x="256" y="262.0" text-anchor="middle" font-family="'Noto Kufi Arabic','Noto Sans Arabic',sans-serif" font-weight="900" font-size="125.6" fill="#ffffff" filter="url(#soft)">يوسف</text>
+    <rect x="222.0" y="312.2" width="68" height="8" rx="4" fill="#5ecfb0"/>
+  </g>
+</svg>

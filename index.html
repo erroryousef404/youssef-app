@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوسف</title>
+<meta name="description" content="تطبيق يوسف الشخصي: تقويم، ساعة ومنبه، مهام، ملاحظات، ورسم.">
+<meta name="theme-color" content="#0e1214" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f1ec" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="يوسف">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="./icon-192.png" alt="" width="42" height="42">
+      <div class="brand-text">
+        <h1>يوسف</h1>
+        <p id="topDate">&#160;</p>
+      </div>
+    </div>
+    <button class="install-btn" id="installBtn" type="button" hidden>ثبّت التطبيق</button>
+  </header>
+
+  <main>
+
+    <!-- ============ التقويم ============ -->
+    <section class="view is-active" id="view-calendar">
+      <div class="card">
+        <div class="cal-head">
+          <div>
+            <h2 class="cal-title" id="calTitle">&#160;</h2>
+            <p class="muted small" id="calSub">&#160;</p>
+          </div>
+          <div class="cal-nav">
+            <button class="icon-btn" id="calPrev" type="button" aria-label="السابق">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="ghost-btn" id="calToday" type="button">اليوم</button>
+            <button class="icon-btn" id="calNext" type="button" aria-label="التالي">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="segmented" id="calViews" role="group" aria-label="شكل التقويم">
+          <button type="button" data-calview="month" class="is-on">شهر</button>
+          <button type="button" data-calview="week">أسبوع</button>
+          <button type="button" data-calview="list">قائمة</button>
+        </div>
+
+        <div class="weekdays" id="weekdays" aria-hidden="true"></div>
+        <div class="month-grid" id="monthGrid"></div>
+        <div class="week-grid" id="weekGrid" hidden></div>
+        <div class="agenda" id="agenda" hidden></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 id="dayTitle">&#160;</h3>
+          <span class="pill" id="dayCount"></span>
+        </div>
+        <ul class="task-list" id="dayTasks"></ul>
+        <form class="quick-add" id="quickAdd" autocomplete="off">
+          <input type="text" id="quickTitle" placeholder="أضف مهمة لليوم ده…" aria-label="مهمة جديدة لهذا اليوم">
+          <button class="primary-btn" type="submit">إضافة</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ الساعة والمنبه ============ -->
+    <section class="view" id="view-clock">
+      <div class="card clock-card">
+        <p class="muted small" id="clockDay">&#160;</p>
+        <div class="clock-time" id="clockTime">--:--:--</div>
+        <p class="muted small" id="clockDate">&#160;</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>المنبه</h3>
+          <label class="switch">
+            <input type="checkbox" id="alarmToggle">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span class="sr-only">تشغيل المنبه</span>
+          </label>
+        </div>
+
+        <div class="alarm-row">
+          <input type="time" id="alarmTime" value="07:00" aria-label="وقت المنبه">
+          <input type="text" id="alarmLabel" placeholder="اسم المنبه (اختياري)" aria-label="اسم المنبه" maxlength="40">
+        </div>
+
+        <p class="note" id="alarmNext">المنبه مقفول.</p>
+
+        <p class="note warn">
+          <strong>خد بالك:</strong> المنبه بيرن بس والتطبيق مفتوح على الشاشة.
+          لو قفلت التطبيق أو قفلت الموبايل، مش هيرن. سيب التطبيق مفتوح قبل ما تنام،
+          وشيل حظر البطارية عنه من إعدادات الموبايل لو عايزه يفضل صاحي.
+        </p>
+
+        <button class="ghost-btn wide" id="alarmTest" type="button">جرّب صوت الرنين</button>
+      </div>
+    </section>
+
+    <!-- ============ المهام ============ -->
+    <section class="view" id="view-tasks">
+      <form class="card" id="taskForm" autocomplete="off">
+        <h3>مهمة جديدة</h3>
+        <input type="text" id="taskTitle" placeholder="اكتب المهمة…" required aria-label="عنوان المهمة">
+        <div class="field-row">
+          <label>التاريخ<input type="date" id="taskDate"></label>
+          <label>الساعة<input type="time" id="taskTime"></label>
+        </div>
+        <div class="chips" id="prioChips" role="group" aria-label="أهمية المهمة">
+          <button type="button" data-prio="normal" class="chip is-on">عادي</button>
+          <button type="button" data-prio="high" class="chip">مهم</button>
+        </div>
+        <button class="primary-btn wide" type="submit">إضافة المهمة</button>
+      </form>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>مهامي</h3>
+          <span class="pill" id="taskCount">0</span>
+        </div>
+        <div class="segmented small" id="taskFilters" role="group" aria-label="فلترة المهام">
+          <button type="button" data-filter="all" class="is-on">الكل</button>
+          <button type="button" data-filter="today">النهارده</button>
+          <button type="button" data-filter="late">متأخرة</button>
+          <button type="button" data-filter="done">خلصت</button>
+        </div>
+        <ul class="task-list" id="allTasks"></ul>
+      </div>
+    </section>
+
+    <!-- ============ الملاحظات ============ -->
+    <section class="view" id="view-notes">
+      <form class="card" id="noteForm" autocomplete="off">
+        <h3 id="noteFormTitle">ملاحظة جديدة</h3>
+        <input type="text" id="noteTitle" placeholder="عنوان الملاحظة (اختياري)" aria-label="عنوان الملاحظة">
+        <textarea id="noteBody" rows="4" placeholder="اكتب هنا…" aria-label="نص الملاحظة"></textarea>
+        <div class="btn-row">
+          <button class="primary-btn" type="submit" id="noteSubmit">حفظ الملاحظة</button>
+          <button class="ghost-btn" type="button" id="noteCancel" hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+
+      <div class="notes-grid" id="notesList"></div>
+    </section>
+
+    <!-- ============ الرسم ============ -->
+    <section class="view" id="view-draw">
+      <div class="card draw-card">
+        <div class="draw-tools">
+          <div class="swatches" id="swatches" role="group" aria-label="لون القلم">
+            <button type="button" data-color="#111827" class="swatch is-on" style="--c:#111827" aria-label="أسود"></button>
+            <button type="button" data-color="#2563eb" class="swatch" style="--c:#2563eb" aria-label="أزرق"></button>
+            <button type="button" data-color="#16a34a" class="swatch" style="--c:#16a34a" aria-label="أخضر"></button>
+            <button type="button" data-color="#e11d48" class="swatch" style="--c:#e11d48" aria-label="أحمر"></button>
+            <button type="button" data-color="#f59e0b" class="swatch" style="--c:#f59e0b" aria-label="برتقالي"></button>
+            <button type="button" data-color="#7c3aed" class="swatch" style="--c:#7c3aed" aria-label="بنفسجي"></button>
+          </div>
+          <div class="draw-actions">
+            <button class="icon-btn" id="drawUndo" type="button" aria-label="تراجع">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4"/><path d="M5 10h9a5 5 0 010 10H9"/></svg>
+            </button>
+            <button class="icon-btn" id="drawErase" type="button" aria-label="مساحة">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l7-7 6 6-3 3H7z"/><path d="M11 21h9"/></svg>
+            </button>
+            <button class="icon-btn" id="drawClear" type="button" aria-label="امسح الكل">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12"/><path d="M9 7V5h6v2"/><path d="M8 7l1 13h6l1-13"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="range-row">
+          <span class="muted small">سُمك القلم</span>
+          <input type="range" id="brushSize" min="1" max="24" value="4" aria-label="سُمك القلم">
+        </label>
+
+        <div class="canvas-wrap">
+          <canvas id="canvas" aria-label="مساحة الرسم"></canvas>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary-btn" id="drawSave" type="button">حفظ الرسم</button>
+          <button class="ghost-btn" id="drawDownload" type="button">تنزيل صورة</button>
+        </div>
+        <p class="note subtle" id="drawStatus">الرسم بيتحفظ على جهازك.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" aria-label="أقسام التطبيق">
+    <button type="button" class="tab is-on" data-view="calendar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      <span>التقويم</span>
+    </button>
+    <button type="button" class="tab" data-view="clock">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>الساعة</span>
+    </button>
+    <button type="button" class="tab" data-view="tasks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 3-3"/><path d="M4 17l2 2 3-3"/><path d="M12 8h8M12 18h8"/></svg>
+      <span>المهام</span>
+    </button>
+    <button type="button" class="tab" data-view="notes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h6"/></svg>
+      <span>الملاحظات</span>
+    </button>
+    <button type="button" class="tab" data-view="draw">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 9-9-3-3-9 9z"/><path d="M14 7l3 3"/></svg>
+      <span>الرسم</span>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="ring-overlay" id="ringOverlay" hidden>
+  <div class="ring-box">
+    <p class="muted small">المنبه بيرن</p>
+    <div class="ring-time" id="ringTime">--:--</div>
+    <p class="ring-label" id="ringLabel"></p>
+    <button class="primary-btn wide" id="ringStop" type="button">اقفل المنبه</button>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
